@@ -17,7 +17,7 @@ const SignInOAuthButton = () => {
 
     return (
         <Button onClick={signInWithGoogle} variant={"secondary"} className='w-full text-white border-zinc-200 h-11'>
-            Continue With Google
+            <img src="google.png" alt="google" className='size-6' />Continue With Google
         </Button>
     )
 };

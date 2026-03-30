@@ -35,7 +35,7 @@ const HomePage = () => {
     
 
     return (
-        <main className='mx-2 mt-2 rounded-md overflow-hidden h-full bg-linear-to-b from-zinc-800 to-zinc-900'>
+        <main className='ml-2 mt-2 rounded-md overflow-hidden h-full bg-linear-to-b from-zinc-800 to-zinc-900'>
             <Topbar />
             <ScrollArea className='h-[calc(100vh-180px)]'>
                 <div className='p-4 sm:p-6'>

@@ -1,4 +1,4 @@
-import { axiosInstance } from "@/lib/axios";
+import { axiosInstance } from "@/lib/axios"
 import {create} from "zustand";
 
 interface AurhStore {
@@ -20,7 +20,8 @@ export const useAuthStore = create<AurhStore>((set) => ({
             const response = await axiosInstance.get("/admin/check");
             set({isAdmin: response.data.admin})
         } catch (error:any) {
-            set({isAdmin:false, error: error.response.data.message})
+            const errorMessage = error.response?.data?.message || error.message || "Failed to check admin status";
+            set({isAdmin:false, error: errorMessage});
         }finally{
             set({isLoading: false});
         }
