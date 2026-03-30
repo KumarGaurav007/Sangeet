@@ -3,13 +3,23 @@ import { usePlayerStore } from "@/stores/usePlayerStore";
 import { Song } from "@/types";
 import { Pause, Play } from "lucide-react";
 
-const PlayButton = ({ song }: { song: Song }) => {
+const PlayButton = ({ song, onPlay }: { song: Song; onPlay?: () => void }) => {
 	const { currentSong, isPlaying, setCurrentSong, togglePlay } = usePlayerStore();
 	const isCurrentSong = currentSong?._id === song._id;
 
 	const handlePlay = () => {
-		if (isCurrentSong) togglePlay();
-		else setCurrentSong(song);
+		console.log('PlayButton clicked', { songId: song._id, isCurrentSong, hasOnPlay: !!onPlay });
+		if (isCurrentSong) {
+			togglePlay();
+		} else {
+			setCurrentSong(song);
+			if (onPlay) {
+				console.log('Calling onPlay callback');
+				onPlay();
+			} else {
+				console.log('No onPlay callback provided');
+			}
+		}
 	};
 
 	return (

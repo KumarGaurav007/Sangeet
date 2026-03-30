@@ -1,6 +1,8 @@
 # environment variables
 .env
 
+.claude
+
 # node modules
 node_modules/
 

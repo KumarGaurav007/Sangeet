@@ -48,7 +48,8 @@ export const useChatStore = create<ChatStore>((set, get) => ({
 			const response = await axiosInstance.get("/users");
 			set({ users: response.data });
 		} catch (error: any) {
-			set({ error: error.response.data.message });
+			const errorMessage = error.response?.data?.message || error.message || "Failed to fetch users";
+			set({ error: errorMessage });
 		} finally {
 			set({ isLoading: false });
 		}
@@ -127,7 +128,8 @@ export const useChatStore = create<ChatStore>((set, get) => ({
 			const response = await axiosInstance.get(`/users/messages/${userId}`);
 			set({ messages: response.data });
 		} catch (error: any) {
-			set({ error: error.response.data.message });
+			const errorMessage = error.response?.data?.message || error.message || "Failed to fetch messages";
+			set({ error: errorMessage });
 		} finally {
 			set({ isLoading: false });
 		}

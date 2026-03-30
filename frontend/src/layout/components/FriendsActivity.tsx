@@ -14,7 +14,7 @@ const FriendsActivity = () => {
     }, [fetchUsers, user]);
 
     return (
-        <div className='h-full bg-zinc-900 rounded-lg flex flex-col'>
+        <div className='h-full bg-zinc-900 rounded-lg flex flex-col mt-2'>
             <div className='p-4 flex justify-between items-center border-b border-zinc-800'>
                 <div className='flex items-center gap-2'>
                     <Users className='size-5 shrink-0' />
@@ -92,7 +92,7 @@ const LoginPrompt = () => (
             </div>
         </div>
 
-        <div className='space-y-2 max-w-[250px]'>
+        <div className='space-y-2 max-w-62.5'>
             <h3 className='text-lg font-semibold text-white'>See What Friends Are Playing</h3>
             <p className='text-sm text-zinc-400'>Login to discover what music your friends are enjoying right now</p>
         </div>
